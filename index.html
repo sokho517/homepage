@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>꽃처럼 아름다운 하루</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Malgun Gothic',sans-serif;color:#594756;background:#fff9fb}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;background:#fff}
+.logo{font-size:22px;font-weight:bold;color:#d77fa4}
+nav a{margin-left:16px;color:#735d6b;text-decoration:none;font-size:13px}
+.hero{text-align:center;padding:95px 20px;background:linear-gradient(135deg,#ffe4ee,#f7eaff,#e9f5ff)}
+.flower{font-size:72px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+h1{font-size:clamp(30px,6vw,52px);color:#b65e8c;line-height:1.4}
+.hero p{font-size:17px;color:#806c7a;line-height:1.9}
+button{border:0;background:#dc8fb0;color:white;padding:15px 32px;border-radius:30px;cursor:pointer;font-size:15px;transition:.3s}
+button:hover{background:#bd6390;transform:translateY(-3px)}
+section{padding:65px 7%;text-align:center}
+h2{color:#b65e8c;font-size:29px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1050px;margin:35px auto}
+.card{background:white;border-radius:24px;padding:38px 20px;box-shadow:0 8px 28px #c78fa52a;transition:.3s}
+.card:hover{transform:translateY(-8px)}
+.card .icon{font-size:52px}
+.card h3{color:#b76d94}
+.card p{color:#847681;line-height:1.7}
+.about{background:#fff0f5}
+footer{background:#b9789b;color:white;text-align:center;padding:28px;font-size:13px}
+#message{margin-top:18px;color:#a4547d;min-height:25px}
+@media(max-width:650px){.cards{grid-template-columns:1fr}nav a{margin-left:8px}.hero{padding:65px 15px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🌷 Blossom</div>
+<nav><a href="#home">홈</a><a href="#gallery">갤러리</a><a href="#about">소개</a></nav>
+</header>
+<main>
+<div class="hero" id="home">
+<div class="flower">🌸</div>
+<h1>꽃처럼 아름다운<br>당신의 하루</h1>
+<p>작은 행복이 모여 특별한 순간이 됩니다.<br>오늘도 당신의 세상이 환하게 피어나길 바라요.</p>
+<button onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})">아름다운 공간 둘러보기 ♡</button>
+</div>
+<section id="gallery">
+<h2>✨ 작은 행복 갤러리</h2>
+<p>마음을 따뜻하게 만드는 순간들</p>
+<div class="cards">
+<div class="card"><div class="icon">🌷</div><h3>꽃이 피는 순간</h3><p>아름다운 꽃처럼<br>매일 새로운 꿈을 피워보세요.</p></div>
+<div class="card"><div class="icon">☕</div><h3>따뜻한 여유</h3><p>향긋한 차 한 잔과 함께<br>나만의 소중한 시간을 즐겨요.</p></div>
+<div class="card"><div class="icon">🦋</div><h3>설레는 시작</h3><p>작은 날갯짓이 모여<br>멋진 내일을 만들어갑니다.</p></div>
+</div>
+</section>
+<section class="about" id="about">
+<div style="font-size:55px">💐</div>
+<h2>당신에게 전하는 이야기</h2>
+<p style="line-height:2;color:#806c7a">이곳은 아름다운 순간과 따뜻한 이야기를 담는 공간입니다.<br>언제나 행복과 사랑이 가득하기를 바랍니다.</p>
+<button id="love">행복 메시지 받기 💗</button>
+<p id="message" aria-live="polite"></p>
+</section>
+</main>
+<footer>© 2026 Blossom. Made with Love ♡</footer>
+<script>
+const messages=['오늘도 당신은 충분히 빛나고 있어요! 🌟','작은 행복이 가득한 하루가 되길 바라요! 🌷','당신의 꿈을 언제나 응원합니다! 💖'];
+let i=0;
+document.getElementById('love').addEventListener('click',()=>{
+document.getElementById('message').textContent=messages[i++%messages.length];
+});
+</script>
+</body>
+</html>
